@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="36cb9fe8693b404f8ac673fa39401053" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="BayiAppDBModel.BayiGruplari" Width="1.5" PointX="0.75" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="BayiAppDBModel.Bayiler" Width="1.5" PointX="3" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="BayiAppDBModel.Kategoriler" Width="1.5" PointX="6" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BayiAppDBModel.Musteriler" Width="1.5" PointX="6" PointY="18.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BayiAppDBModel.Personeller" Width="1.5" PointX="5.25" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BayiAppDBModel.SatinalmaTalepleri" Width="1.5" PointX="5.25" PointY="14.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BayiAppDBModel.SiparisDetay" Width="1.5" PointX="10.5" PointY="8.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BayiAppDBModel.Siparisler" Width="1.5" PointX="8.25" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BayiAppDBModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BayiAppDBModel.Tedarikciler" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BayiAppDBModel.Urunler" Width="1.5" PointX="8.25" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BayiAppDBModel.Yoneticiler" Width="1.5" PointX="5.25" PointY="26.375" IsExpanded="true" />
+        <AssociationConnector Association="BayiAppDBModel.FK__Bayiler__GrupID__1920BF5C" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK__BayiSatin__BayiI__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK__BayiSipar__BayiI__300424B4" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK__Urunler__BayiID__25869641" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK_PersonelBayi" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK_YoneticiBayi" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK__Urunler__Kategor__267ABA7A" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK_SiparisMusteri" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK__BayiSatin__Tedar__5DCAEF64" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK__BayiSatin__UrunI__5EBF139D" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK__BayiSipar__Sipar__35BCFE0A" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK__BayiSipar__UrunI__36B12243" ManuallyRouted="false" />
+        <AssociationConnector Association="BayiAppDBModel.FK_UrunTedarikci" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

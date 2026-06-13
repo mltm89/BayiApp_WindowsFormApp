@@ -1,0 +1,403 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="BayiAppDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="BayiGruplari">
+    <Key>
+      <PropertyRef Name="GrupID" />
+    </Key>
+    <Property Name="GrupID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="GrupAd" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="IndirimOrani" Type="Decimal" Precision="5" Scale="2" />
+    <NavigationProperty Name="Bayiler" Relationship="Self.FK__Bayiler__GrupID__1920BF5C" FromRole="BayiGruplari" ToRole="Bayiler" />
+  </EntityType>
+  <EntityType Name="Bayiler">
+    <Key>
+      <PropertyRef Name="BayiID" />
+    </Key>
+    <Property Name="BayiID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="GrupID" Type="Int32" />
+    <Property Name="FirmaAdi" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="VergiNo" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="VergiDairesi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="KrediLimiti" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="MevcutBakiye" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="Durum" Type="Boolean" />
+    <Property Name="KayitTarihi" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="BayiGruplari" Relationship="Self.FK__Bayiler__GrupID__1920BF5C" FromRole="Bayiler" ToRole="BayiGruplari" />
+    <NavigationProperty Name="SatinalmaTalepleri" Relationship="Self.FK__BayiSatin__BayiI__5CD6CB2B" FromRole="Bayiler" ToRole="SatinalmaTalepleri" />
+    <NavigationProperty Name="Siparisler" Relationship="Self.FK__BayiSipar__BayiI__300424B4" FromRole="Bayiler" ToRole="Siparisler" />
+    <NavigationProperty Name="Urunler" Relationship="Self.FK__Urunler__BayiID__25869641" FromRole="Bayiler" ToRole="Urunler" />
+    <NavigationProperty Name="Personeller" Relationship="Self.FK_PersonelBayi" FromRole="Bayiler" ToRole="Personeller" />
+    <NavigationProperty Name="Yoneticiler" Relationship="Self.FK_YoneticiBayi" FromRole="Bayiler" ToRole="Yoneticiler" />
+  </EntityType>
+  <EntityType Name="Kategoriler">
+    <Key>
+      <PropertyRef Name="KategoriID" />
+    </Key>
+    <Property Name="KategoriID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="KategoriAd" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Aciklama" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Durum" Type="Boolean" />
+    <NavigationProperty Name="Urunler" Relationship="Self.FK__Urunler__Kategor__267ABA7A" FromRole="Kategoriler" ToRole="Urunler" />
+  </EntityType>
+  <EntityType Name="Musteriler">
+    <Key>
+      <PropertyRef Name="MusteriID" />
+    </Key>
+    <Property Name="MusteriID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Ad" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Soyad" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Eposta" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Telefon" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Adres" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="KayitTarihi" Type="DateTime" Precision="3" />
+    <Property Name="Durum" Type="Boolean" />
+    <NavigationProperty Name="Siparisler" Relationship="Self.FK_SiparisMusteri" FromRole="Musteriler" ToRole="Siparisler" />
+  </EntityType>
+  <EntityType Name="Personeller">
+    <Key>
+      <PropertyRef Name="PersonelID" />
+    </Key>
+    <Property Name="PersonelID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AdSoyad" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Telefon" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Gorev" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Maas" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="Durum" Type="Boolean" />
+    <Property Name="IseGirisTarihi" Type="DateTime" Precision="3" />
+    <Property Name="Aciklama" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="BayiID" Type="Int32" />
+    <NavigationProperty Name="Bayiler" Relationship="Self.FK_PersonelBayi" FromRole="Personeller" ToRole="Bayiler" />
+  </EntityType>
+  <EntityType Name="SatinalmaTalepleri">
+    <Key>
+      <PropertyRef Name="TalepID" />
+    </Key>
+    <Property Name="TalepID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BayiID" Type="Int32" />
+    <Property Name="TedarikciID" Type="Int32" />
+    <Property Name="UrunID" Type="Int32" />
+    <Property Name="TalepAdedi" Type="Int32" Nullable="false" />
+    <Property Name="BirimMaliyet" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="TalepTarihi" Type="DateTime" Precision="3" />
+    <Property Name="TahminiVarisTarihi" Type="DateTime" Precision="3" />
+    <Property Name="Durum" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Bayiler" Relationship="Self.FK__BayiSatin__BayiI__5CD6CB2B" FromRole="SatinalmaTalepleri" ToRole="Bayiler" />
+    <NavigationProperty Name="Tedarikciler" Relationship="Self.FK__BayiSatin__Tedar__5DCAEF64" FromRole="SatinalmaTalepleri" ToRole="Tedarikciler" />
+    <NavigationProperty Name="Urunler" Relationship="Self.FK__BayiSatin__UrunI__5EBF139D" FromRole="SatinalmaTalepleri" ToRole="Urunler" />
+  </EntityType>
+  <EntityType Name="SiparisDetay">
+    <Key>
+      <PropertyRef Name="DetayID" />
+    </Key>
+    <Property Name="DetayID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SiparisID" Type="Int32" />
+    <Property Name="UrunID" Type="Int32" />
+    <Property Name="Adet" Type="Int32" Nullable="false" />
+    <Property Name="BirimFiyat" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <Property Name="ToplamFiyat" Type="Decimal" Precision="19" Scale="4" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="SiparisDurumu" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="IadeNedeni" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Siparisler" Relationship="Self.FK__BayiSipar__Sipar__35BCFE0A" FromRole="SiparisDetay" ToRole="Siparisler" />
+    <NavigationProperty Name="Urunler" Relationship="Self.FK__BayiSipar__UrunI__36B12243" FromRole="SiparisDetay" ToRole="Urunler" />
+  </EntityType>
+  <EntityType Name="Siparisler">
+    <Key>
+      <PropertyRef Name="SiparisID" />
+    </Key>
+    <Property Name="SiparisID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BayiID" Type="Int32" />
+    <Property Name="ToplamTutar" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <Property Name="SiparisDurumu" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="OdemeTipi" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+    <Property Name="SiparisTarihi" Type="DateTime" Precision="3" />
+    <Property Name="MusteriID" Type="Int32" />
+    <NavigationProperty Name="Bayiler" Relationship="Self.FK__BayiSipar__BayiI__300424B4" FromRole="Siparisler" ToRole="Bayiler" />
+    <NavigationProperty Name="Musteriler" Relationship="Self.FK_SiparisMusteri" FromRole="Siparisler" ToRole="Musteriler" />
+    <NavigationProperty Name="SiparisDetay" Relationship="Self.FK__BayiSipar__Sipar__35BCFE0A" FromRole="Siparisler" ToRole="SiparisDetay" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="Tedarikciler">
+    <Key>
+      <PropertyRef Name="TedarikciID" />
+    </Key>
+    <Property Name="TedarikciID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FirmaAdi" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="YetkiliKisi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Telefon" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Eposta" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Adres" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="VergiNo" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="Durum" Type="Boolean" />
+    <Property Name="KayitTarihi" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="SatinalmaTalepleri" Relationship="Self.FK__BayiSatin__Tedar__5DCAEF64" FromRole="Tedarikciler" ToRole="SatinalmaTalepleri" />
+    <NavigationProperty Name="Urunler" Relationship="Self.FK_UrunTedarikci" FromRole="Tedarikciler" ToRole="Urunler" />
+  </EntityType>
+  <EntityType Name="Urunler">
+    <Key>
+      <PropertyRef Name="UrunID" />
+    </Key>
+    <Property Name="UrunID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BayiID" Type="Int32" />
+    <Property Name="KategoriID" Type="Int32" />
+    <Property Name="TedarikciID" Type="Int32" />
+    <Property Name="UrunAdi" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Aciklama" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="AlisFiyati" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <Property Name="SatisFiyati" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+    <Property Name="BayiOzelFiyat" Type="Decimal" Precision="19" Scale="4" />
+    <Property Name="StokAdedi" Type="Int32" />
+    <Property Name="AnaResim" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="EklenmeTarihi" Type="DateTime" Precision="3" />
+    <Property Name="Durum" Type="Boolean" />
+    <NavigationProperty Name="Bayiler" Relationship="Self.FK__Urunler__BayiID__25869641" FromRole="Urunler" ToRole="Bayiler" />
+    <NavigationProperty Name="Kategoriler" Relationship="Self.FK__Urunler__Kategor__267ABA7A" FromRole="Urunler" ToRole="Kategoriler" />
+    <NavigationProperty Name="SatinalmaTalepleri" Relationship="Self.FK__BayiSatin__UrunI__5EBF139D" FromRole="Urunler" ToRole="SatinalmaTalepleri" />
+    <NavigationProperty Name="SiparisDetay" Relationship="Self.FK__BayiSipar__UrunI__36B12243" FromRole="Urunler" ToRole="SiparisDetay" />
+    <NavigationProperty Name="Tedarikciler" Relationship="Self.FK_UrunTedarikci" FromRole="Urunler" ToRole="Tedarikciler" />
+  </EntityType>
+  <EntityType Name="Yoneticiler">
+    <Key>
+      <PropertyRef Name="YoneticiID" />
+    </Key>
+    <Property Name="YoneticiID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BayiID" Type="Int32" />
+    <Property Name="AdSoyad" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="KullaniciAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Sifre" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="SonGirisTarihi" Type="DateTime" Precision="3" />
+    <Property Name="Durum" Type="Boolean" />
+    <NavigationProperty Name="Bayiler" Relationship="Self.FK_YoneticiBayi" FromRole="Yoneticiler" ToRole="Bayiler" />
+  </EntityType>
+  <Association Name="FK__Bayiler__GrupID__1920BF5C">
+    <End Role="BayiGruplari" Type="Self.BayiGruplari" Multiplicity="0..1" />
+    <End Role="Bayiler" Type="Self.Bayiler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="BayiGruplari">
+        <PropertyRef Name="GrupID" />
+      </Principal>
+      <Dependent Role="Bayiler">
+        <PropertyRef Name="GrupID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__BayiSatin__BayiI__5CD6CB2B">
+    <End Role="Bayiler" Type="Self.Bayiler" Multiplicity="0..1" />
+    <End Role="SatinalmaTalepleri" Type="Self.SatinalmaTalepleri" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Bayiler">
+        <PropertyRef Name="BayiID" />
+      </Principal>
+      <Dependent Role="SatinalmaTalepleri">
+        <PropertyRef Name="BayiID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__BayiSipar__BayiI__300424B4">
+    <End Role="Bayiler" Type="Self.Bayiler" Multiplicity="0..1" />
+    <End Role="Siparisler" Type="Self.Siparisler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Bayiler">
+        <PropertyRef Name="BayiID" />
+      </Principal>
+      <Dependent Role="Siparisler">
+        <PropertyRef Name="BayiID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Urunler__BayiID__25869641">
+    <End Role="Bayiler" Type="Self.Bayiler" Multiplicity="0..1" />
+    <End Role="Urunler" Type="Self.Urunler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Bayiler">
+        <PropertyRef Name="BayiID" />
+      </Principal>
+      <Dependent Role="Urunler">
+        <PropertyRef Name="BayiID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_PersonelBayi">
+    <End Role="Bayiler" Type="Self.Bayiler" Multiplicity="0..1" />
+    <End Role="Personeller" Type="Self.Personeller" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Bayiler">
+        <PropertyRef Name="BayiID" />
+      </Principal>
+      <Dependent Role="Personeller">
+        <PropertyRef Name="BayiID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_YoneticiBayi">
+    <End Role="Bayiler" Type="Self.Bayiler" Multiplicity="0..1" />
+    <End Role="Yoneticiler" Type="Self.Yoneticiler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Bayiler">
+        <PropertyRef Name="BayiID" />
+      </Principal>
+      <Dependent Role="Yoneticiler">
+        <PropertyRef Name="BayiID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Urunler__Kategor__267ABA7A">
+    <End Role="Kategoriler" Type="Self.Kategoriler" Multiplicity="0..1" />
+    <End Role="Urunler" Type="Self.Urunler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Kategoriler">
+        <PropertyRef Name="KategoriID" />
+      </Principal>
+      <Dependent Role="Urunler">
+        <PropertyRef Name="KategoriID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_SiparisMusteri">
+    <End Role="Musteriler" Type="Self.Musteriler" Multiplicity="0..1" />
+    <End Role="Siparisler" Type="Self.Siparisler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Musteriler">
+        <PropertyRef Name="MusteriID" />
+      </Principal>
+      <Dependent Role="Siparisler">
+        <PropertyRef Name="MusteriID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__BayiSatin__Tedar__5DCAEF64">
+    <End Role="Tedarikciler" Type="Self.Tedarikciler" Multiplicity="0..1" />
+    <End Role="SatinalmaTalepleri" Type="Self.SatinalmaTalepleri" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tedarikciler">
+        <PropertyRef Name="TedarikciID" />
+      </Principal>
+      <Dependent Role="SatinalmaTalepleri">
+        <PropertyRef Name="TedarikciID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__BayiSatin__UrunI__5EBF139D">
+    <End Role="Urunler" Type="Self.Urunler" Multiplicity="0..1" />
+    <End Role="SatinalmaTalepleri" Type="Self.SatinalmaTalepleri" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Urunler">
+        <PropertyRef Name="UrunID" />
+      </Principal>
+      <Dependent Role="SatinalmaTalepleri">
+        <PropertyRef Name="UrunID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__BayiSipar__Sipar__35BCFE0A">
+    <End Role="Siparisler" Type="Self.Siparisler" Multiplicity="0..1" />
+    <End Role="SiparisDetay" Type="Self.SiparisDetay" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Siparisler">
+        <PropertyRef Name="SiparisID" />
+      </Principal>
+      <Dependent Role="SiparisDetay">
+        <PropertyRef Name="SiparisID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__BayiSipar__UrunI__36B12243">
+    <End Role="Urunler" Type="Self.Urunler" Multiplicity="0..1" />
+    <End Role="SiparisDetay" Type="Self.SiparisDetay" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Urunler">
+        <PropertyRef Name="UrunID" />
+      </Principal>
+      <Dependent Role="SiparisDetay">
+        <PropertyRef Name="UrunID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UrunTedarikci">
+    <End Role="Tedarikciler" Type="Self.Tedarikciler" Multiplicity="0..1" />
+    <End Role="Urunler" Type="Self.Urunler" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Tedarikciler">
+        <PropertyRef Name="TedarikciID" />
+      </Principal>
+      <Dependent Role="Urunler">
+        <PropertyRef Name="TedarikciID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="BayiAppEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="BayiGruplari" EntityType="Self.BayiGruplari" />
+    <EntitySet Name="Bayiler" EntityType="Self.Bayiler" />
+    <EntitySet Name="Kategoriler" EntityType="Self.Kategoriler" />
+    <EntitySet Name="Musteriler" EntityType="Self.Musteriler" />
+    <EntitySet Name="Personeller" EntityType="Self.Personeller" />
+    <EntitySet Name="SatinalmaTalepleri" EntityType="Self.SatinalmaTalepleri" />
+    <EntitySet Name="SiparisDetay" EntityType="Self.SiparisDetay" />
+    <EntitySet Name="Siparisler" EntityType="Self.Siparisler" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <EntitySet Name="Tedarikciler" EntityType="Self.Tedarikciler" />
+    <EntitySet Name="Urunler" EntityType="Self.Urunler" />
+    <EntitySet Name="Yoneticiler" EntityType="Self.Yoneticiler" />
+    <AssociationSet Name="FK__Bayiler__GrupID__1920BF5C" Association="Self.FK__Bayiler__GrupID__1920BF5C">
+      <End Role="BayiGruplari" EntitySet="BayiGruplari" />
+      <End Role="Bayiler" EntitySet="Bayiler" />
+    </AssociationSet>
+    <AssociationSet Name="FK__BayiSatin__BayiI__5CD6CB2B" Association="Self.FK__BayiSatin__BayiI__5CD6CB2B">
+      <End Role="Bayiler" EntitySet="Bayiler" />
+      <End Role="SatinalmaTalepleri" EntitySet="SatinalmaTalepleri" />
+    </AssociationSet>
+    <AssociationSet Name="FK__BayiSipar__BayiI__300424B4" Association="Self.FK__BayiSipar__BayiI__300424B4">
+      <End Role="Bayiler" EntitySet="Bayiler" />
+      <End Role="Siparisler" EntitySet="Siparisler" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Urunler__BayiID__25869641" Association="Self.FK__Urunler__BayiID__25869641">
+      <End Role="Bayiler" EntitySet="Bayiler" />
+      <End Role="Urunler" EntitySet="Urunler" />
+    </AssociationSet>
+    <AssociationSet Name="FK_PersonelBayi" Association="Self.FK_PersonelBayi">
+      <End Role="Bayiler" EntitySet="Bayiler" />
+      <End Role="Personeller" EntitySet="Personeller" />
+    </AssociationSet>
+    <AssociationSet Name="FK_YoneticiBayi" Association="Self.FK_YoneticiBayi">
+      <End Role="Bayiler" EntitySet="Bayiler" />
+      <End Role="Yoneticiler" EntitySet="Yoneticiler" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Urunler__Kategor__267ABA7A" Association="Self.FK__Urunler__Kategor__267ABA7A">
+      <End Role="Kategoriler" EntitySet="Kategoriler" />
+      <End Role="Urunler" EntitySet="Urunler" />
+    </AssociationSet>
+    <AssociationSet Name="FK_SiparisMusteri" Association="Self.FK_SiparisMusteri">
+      <End Role="Musteriler" EntitySet="Musteriler" />
+      <End Role="Siparisler" EntitySet="Siparisler" />
+    </AssociationSet>
+    <AssociationSet Name="FK__BayiSatin__Tedar__5DCAEF64" Association="Self.FK__BayiSatin__Tedar__5DCAEF64">
+      <End Role="Tedarikciler" EntitySet="Tedarikciler" />
+      <End Role="SatinalmaTalepleri" EntitySet="SatinalmaTalepleri" />
+    </AssociationSet>
+    <AssociationSet Name="FK__BayiSatin__UrunI__5EBF139D" Association="Self.FK__BayiSatin__UrunI__5EBF139D">
+      <End Role="Urunler" EntitySet="Urunler" />
+      <End Role="SatinalmaTalepleri" EntitySet="SatinalmaTalepleri" />
+    </AssociationSet>
+    <AssociationSet Name="FK__BayiSipar__Sipar__35BCFE0A" Association="Self.FK__BayiSipar__Sipar__35BCFE0A">
+      <End Role="Siparisler" EntitySet="Siparisler" />
+      <End Role="SiparisDetay" EntitySet="SiparisDetay" />
+    </AssociationSet>
+    <AssociationSet Name="FK__BayiSipar__UrunI__36B12243" Association="Self.FK__BayiSipar__UrunI__36B12243">
+      <End Role="Urunler" EntitySet="Urunler" />
+      <End Role="SiparisDetay" EntitySet="SiparisDetay" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UrunTedarikci" Association="Self.FK_UrunTedarikci">
+      <End Role="Tedarikciler" EntitySet="Tedarikciler" />
+      <End Role="Urunler" EntitySet="Urunler" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>
